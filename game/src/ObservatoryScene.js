@@ -34,7 +34,7 @@ function chartBoard(a, b, w, h, alt) {
   stroke('rgba(42,26,62,.6)', 2);
 }
 function observatoryScene(right) {
-  const v = k => right && has(k);
+  const v = k => variantShown(right, k);
   x.strokeStyle = 'rgba(201,162,74,.5)'; x.lineWidth = 5;
   [70, 150, 235].forEach(r => {
     x.beginPath(); x.arc(300, 330, r + 190, Math.PI * 1.08, Math.PI * 1.92);
@@ -66,7 +66,9 @@ function observatoryScene(right) {
   for (let i = 0; i < 4; i++) {
     circ(420, 30 + i * 10, 3.4); stroke('#c9a24a', 2);
   }
-  if (!v('lamp')) { circ(420, 92, 34); fill('rgba(255,214,110,.4)'); }
+  if (!v('lamp') || lampStutters()) {
+    circ(420, 92, 34); fill('rgba(255,214,110,.4)');
+  }
   x.beginPath(); x.moveTo(400, 74); x.lineTo(440, 74); x.lineTo(420, 56);
   x.closePath(); fill('#3157c9'); stroke(INK, 2.6);
   circ(420, 53, 4.4); fill('#c9a24a'); stroke(INK, 1.8);
@@ -86,7 +88,7 @@ function observatoryScene(right) {
   ell(300, 492, 200, 26);
   fill(v('rug') ? 'rgba(255,143,171,.55)' : 'rgba(31,174,142,.35)');
   stroke(INK, 2.4);
-  portal(168, 240, 80, right ? RIGHT_STAGE[F] : LEFT_STAGE[F]);
+  portal(168, 240, 80, v('portal') ? RIGHT_STAGE[F] : LEFT_STAGE[F]);
   contactShadow(302, 506, 128);
   line(300, 428, 262, 500); line(300, 428, 342, 500);
   line(300, 428, 300, 502); stroke('#8a5a2b', 7); stroke(INK, 1.4);
@@ -159,7 +161,7 @@ function observatoryScene(right) {
     stroke('rgba(255,255,255,.5)', 2); x.setLineDash([]);
   }
   jar(558, 252, 26, 36, '#4fe3a5');
-  operator(468, 460, 1.02, right ? RIGHT_MOOD[F] : LEFT_MOOD[F]);
+  operator(468, 460, 1.02, v('mood') ? RIGHT_MOOD[F] : LEFT_MOOD[F]);
   worker(118, 500, .84, '#3fb6c9', '#f2b98a', null, 'gear');
   worker(424, 500, .8, '#ff8c42', '#8a5a3b', '#3157c9', 'jar');
   cat(v('animal') ? 164 : 138, 478, .85, v('animal') ? '#ffffff' : '#f59e42', v('animal'));
