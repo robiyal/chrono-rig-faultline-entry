@@ -1,8 +1,11 @@
-// DifferenceEngine — game state and rules. Click either panel to spot
-// an event difference; a miss costs a heart, three hearts forgive, the
-// hint pulses the next target, and finishing a level mends the portal
-// one stage further. NEXT is the points the next find will pay; RISK
-// is the faultline pressure of the current level.
+// DifferenceEngine — game state and rules. Finding is repairing: a
+// clicked difference heals on the right panel and re-syncs with the
+// left (timetable XXX returns to 18:40, dark lamps relight, portal
+// cracks close). RISK is live pressure on top of the level base: a
+// miss adds +8 and glitches the frame for one second; three finds in
+// a row stabilize time for -6 RISK and +150 points. The last target
+// is never a plain click — hold it 900ms to seal the faultline and
+// earn the TIMELINE HEALED! stamp. NEXT is the next find's pay.
 const PANEL = { leftX: 24, rightX: 656, y: 92, w: 600, h: 520 };
 const BUTTONS = [
   { id: 'restart', label: 'RESTART', x: 884, y: 656, w: 92, h: 46, c: '#7ed957' },
@@ -13,16 +16,37 @@ const BUTTONS = [
 const engine = {
   level: 0, found: [], hearts: 3, score: 0, zoomOn: true, soundOn: true,
   hintKey: null, hintUntil: 0, missMark: null, banner: null,
-  mouse: { x: 1180, y: 540 }, won: false,
+  combo: 0, riskDelta: 0, glitchUntil: 0, stabilizedUntil: 0,
+  seal: null, mouse: { x: 1180, y: 540 }, won: false,
   get spec() { return LEVELS[this.level]; },
   get foundCount() { return this.found.length; },
   get left() { return this.spec.total - this.found.length; },
+  get liveRisk() {
+    return Math.max(0, Math.min(99, this.spec.risk + this.riskDelta));
+  },
   startLevel(n, keepScore) {
     this.level = n; F = n; S = LEVELS[n];
     DIFFS = TARGET_POOLS[n].slice(0, S.total);
-    this.found = []; this.hearts = 3; this.hintKey = null;
+    this.found = []; FOUND_KEYS = this.found; this.hearts = 3;
+    this.hintKey = null; this.combo = 0; this.riskDelta = 0;
+    this.glitchUntil = 0; this.stabilizedUntil = 0; this.seal = null;
     this.missMark = null; this.banner = null; this.won = false;
     if (!keepScore) this.score = 0;
+  },
+  registerFind(key) {
+    this.found.push(key);
+    this.score += S.next;
+    this.combo += 1;
+    if (this.combo >= 3) {
+      this.combo = 0;
+      this.riskDelta -= 6;
+      this.score += 150;
+      this.stabilizedUntil = performance.now() + 2200;
+      chime(1180);
+    }
+    if (this.hintKey === key) this.hintKey = null;
+    chime(880);
+    if (this.left === 0) this.completeLevel();
   },
   spot(px, py) {
     // Returns 'found' | 'miss' | 'button' | 'outside'.
@@ -38,15 +62,18 @@ const engine = {
     if (lx === null || ly < 0 || ly > PANEL.h || this.banner) return 'outside';
     const hit = DIFFS.find(d => !this.found.includes(d[0]) &&
       Math.hypot(lx - d[1], ly - d[2]) <= Math.max(d[3], 38));
+    if (hit && this.left === 1) {
+      this.seal = { key: hit[0], started: performance.now() };
+      return 'seal-start';
+    }
     if (hit) {
-      this.found.push(hit[0]);
-      this.score += S.next;
-      if (this.hintKey === hit[0]) this.hintKey = null;
-      chime(880);
-      if (this.left === 0) this.completeLevel();
+      this.registerFind(hit[0]);
       return 'found';
     }
     this.hearts -= 1;
+    this.combo = 0;
+    this.riskDelta += 8;
+    this.glitchUntil = performance.now() + 1000;
     this.missMark = { x: px, y: py, until: performance.now() + 700 };
     chime(180);
     if (this.hearts <= 0) {
@@ -55,13 +82,21 @@ const engine = {
     return 'miss';
   },
   completeLevel() {
-    if (this.level >= LEVELS.length - 1) {
-      this.won = true;
-      this.banner = { text: 'TIMELINE HEALED — you win!', until: performance.now() + 2600, next: 0 };
-    } else {
-      this.banner = { text: 'Level mended — next shift!', until: performance.now() + 1400, next: this.level + 1 };
-    }
+    const last = this.level >= LEVELS.length - 1;
+    if (last) this.won = true;
+    this.banner = {
+      text: 'TIMELINE HEALED!',
+      until: performance.now() + (last ? 2600 : 1500),
+      next: last ? 0 : this.level + 1,
+    };
     chime(1320);
+  },
+  releaseSeal() {
+    if (this.seal && performance.now() - this.seal.started < 900) {
+      this.seal = null;
+      return 'seal-cancelled';
+    }
+    return 'seal-held';
   },
   press(id) {
     if (id === 'restart') this.startLevel(this.level, true);
@@ -78,6 +113,11 @@ const engine = {
     }
   },
   tick(now) {
+    if (this.seal && now - this.seal.started >= 900) {
+      const key = this.seal.key;
+      this.seal = null;
+      this.registerFind(key);
+    }
     if (this.banner && now > this.banner.until) {
       const next = this.banner.next;
       this.startLevel(next, next !== 0 || !this.won);
