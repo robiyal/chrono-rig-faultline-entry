@@ -1,7 +1,9 @@
 // CrewCast — the operator, the tiny crew, and the location animals.
 // Crew members stand on two full trouser legs with socks, shoes and a
-// contact shadow; the operator's pose changes per location while her
-// identity (bun, goggles, teal coat, brass rig) stays put.
+// contact shadow; the operator stands the same way, in indigo
+// trousers and brown boots under her shortened coat, her pose
+// changing per location while her identity (bun, goggles, teal coat,
+// brass rig) stays put.
 function cat(a, b, s, c, flip) {
   // Standing cat on four readable legs with paws and toe lines,
   // striped tail curled up, inner ears, whiskers and contact shadow.
@@ -219,13 +221,54 @@ function operatorArm(a, b, s, side, hx, hy) {
   line(a + side * 44 * s, b - 84 * s, hx, hy); stroke('#0e7c86', 17 * s);
   circ(hx, hy, 10 * s); fill('#f2b98a'); stroke(INK, 2.4);
 }
+function operatorLegs(a, b, s) {
+  // Two full legs under the coat: tapered indigo trousers with a
+  // cel-shaded side and turned-up cuffs, cream socks, brown boots
+  // with toe caps and sole shine, grounded on a contact shadow.
+  // The stance shifts per location — one boot steps forward — and
+  // in the observatory both boots clear the jar crew in front.
+  const stance = [[-27, 29, 0], [-29, 27, 3], [-30, 30, 0], [-17, 35, 3]][F];
+  ell(a + 2 * s, b + 43 * s, 60 * s, 10 * s); fill('rgba(42,26,62,.3)');
+  [[-19, stance[0], 0], [19, stance[1], stance[2]]].forEach(L => {
+    const hip = a + L[0] * s, ank = a + L[1] * s, lift = L[2] * s;
+    x.beginPath(); x.moveTo(hip - 13 * s, b - 22 * s);
+    x.lineTo(hip + 13 * s, b - 22 * s);
+    x.lineTo(ank + 10 * s, b + 24 * s - lift);
+    x.lineTo(ank - 10 * s, b + 24 * s - lift);
+    x.closePath(); fill('#3a2a6e'); stroke(INK, 3);
+    x.beginPath(); x.moveTo(hip + 3 * s, b - 22 * s);
+    x.lineTo(hip + 13 * s, b - 22 * s);
+    x.lineTo(ank + 10 * s, b + 24 * s - lift);
+    x.lineTo(ank + 2 * s, b + 24 * s - lift);
+    x.closePath(); fill('rgba(0,0,0,.22)');
+    line(hip - 6 * s, b - 16 * s, ank - 5 * s, b + 16 * s - lift);
+    stroke('rgba(255,255,255,.28)', 3 * s);
+    rr(ank - 11 * s, b + 18 * s - lift, 22 * s, 9 * s, 3 * s);
+    fill('#5b3a8e'); stroke(INK, 2.4);
+    rr(ank - 9 * s, b + 26 * s - lift, 18 * s, 7 * s, 3 * s);
+    fill('#fff3d6'); stroke(INK, 2.2);
+    x.beginPath();
+    x.moveTo(ank - 11 * s, b + 32 * s - lift);
+    x.lineTo(ank + 8 * s, b + 32 * s - lift);
+    x.quadraticCurveTo(ank + 24 * s, b + 33 * s - lift,
+                       ank + 24 * s, b + 40 * s - lift);
+    x.lineTo(ank - 11 * s, b + 40 * s - lift);
+    x.closePath(); fill('#6e4525'); stroke(INK, 2.8);
+    x.beginPath(); x.arc(ank + 15 * s, b + 37 * s - lift, 8 * s,
+                         Math.PI * 1.05, Math.PI * 1.7);
+    stroke('rgba(255,225,160,.8)', 3 * s);
+    line(ank - 11 * s, b + 40 * s - lift, ank + 24 * s, b + 40 * s - lift);
+    stroke('#3a2412', 4 * s);
+  });
+}
 function operator(a, b, s, mood) {
-  rr(a - 46 * s, b - 96 * s, 92 * s, 104 * s, 20 * s); fill('#0e7c86'); stroke(INK, 3.4);
-  x.fillStyle = 'rgba(0,0,0,.16)'; x.fillRect(a + 16 * s, b - 96 * s, 30 * s, 104 * s);
-  x.fillStyle = 'rgba(255,190,90,.35)'; x.fillRect(a - 46 * s, b - 96 * s, 14 * s, 104 * s);
-  rr(a - 34 * s, b - 58 * s, 68 * s, 58 * s, 8 * s); fill('#c98a3c'); stroke(INK, 3);
-  line(a - 34 * s, b - 40 * s, a + 34 * s, b - 40 * s);
-  line(a - 34 * s, b - 22 * s, a + 34 * s, b - 22 * s); stroke('#8a5a2b', 3);
+  operatorLegs(a, b, s);
+  rr(a - 46 * s, b - 96 * s, 92 * s, 82 * s, 20 * s); fill('#0e7c86'); stroke(INK, 3.4);
+  x.fillStyle = 'rgba(0,0,0,.16)'; x.fillRect(a + 16 * s, b - 96 * s, 30 * s, 82 * s);
+  x.fillStyle = 'rgba(255,190,90,.35)'; x.fillRect(a - 46 * s, b - 96 * s, 14 * s, 82 * s);
+  rr(a - 34 * s, b - 60 * s, 68 * s, 44 * s, 8 * s); fill('#c98a3c'); stroke(INK, 3);
+  line(a - 34 * s, b - 38 * s, a + 34 * s, b - 38 * s);
+  line(a - 34 * s, b - 26 * s, a + 34 * s, b - 26 * s); stroke('#8a5a2b', 3);
   circ(a - 18 * s, b - 49 * s, 6 * s); fill('#ff5d5d'); stroke(INK, 2);
   circ(a + 2 * s, b - 49 * s, 6 * s); fill('#ffd93d'); stroke(INK, 2);
   circ(a + 20 * s, b - 49 * s, 6 * s);
@@ -302,8 +345,8 @@ function operator(a, b, s, mood) {
         side > 0 ? -1.15 : Math.PI - 1.15,
         side > 0 ? 1.15 : Math.PI + 1.15);
   stroke(rim, 6 * s);
-  line(a + side * 45 * s, b - 92 * s, a + side * 45 * s, b + 4 * s);
+  line(a + side * 45 * s, b - 92 * s, a + side * 45 * s, b - 18 * s);
   stroke(rim, 6 * s);
-  ell(a + side * 30 * s, b + 14 * s, 62 * s, 10 * s);
+  ell(a + side * 30 * s, b + 40 * s, 62 * s, 10 * s);
   fill(rim + '55');
 }
