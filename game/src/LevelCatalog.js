@@ -2,17 +2,18 @@
 // browser (keyboard and mouse). Hook: the right picture is one event
 // later than the left; spot what time broke, mend the portal stage by
 // stage, and watch RISK fall from 81% to a healed 4%.
-// Core loop: compare two panels -> click an event difference -> NEXT
-// points paid, numbered badge proves the count -> finish the level ->
-// next location, portal one stage worse until it heals.
-// Four key features: three hearts forgive misses; RISK feedback lives
-// on the panel frame (vignette and corner cracks, clean glow healed);
-// zoom loupe magnifies the right scene a real 1.5x; hint pulses the
-// next target. Status text lives in HUD pills, never in the artwork,
-// so UI state and click targets can never be confused.
-// Pacing: difference counts 8/10/9/11 grow with scene density, not
-// punishment; RISK 18/47/81/4 is the faultline arc — calm shift,
-// gears awake, faultline open, timeline healed.
+// Core loop: compare two panels -> click an event difference -> the
+// right panel visibly HEALS and re-syncs with the left (XXX returns
+// to 18:40, lamps relight, portal cracks close) -> NEXT paid, badge
+// proves count -> hold the last target to seal -> TIMELINE HEALED!
+// Living time: left clocks run forward, broken right clocks run
+// backwards, faulty lamps stutter, portal sparks orbit; portal glow
+// spills onto wall, floor and the operator's rim-lit edge.
+// Live RISK: base arc 18/47/81/4, miss +8 with a one-second glitch,
+// three straight repairs -6 and TIME STABILIZED +150. Three hearts,
+// real 1.5x zoom loupe, hint pulse. Status lives in HUD pills only.
+// Pacing: counts 8/10/9/11 grow with scene density; level 3 trades
+// one target for the 81% faultline spike before the healed finale.
 // Difference taxonomy, all represented in the frames: state (portal
 // stage, operator mood, lamp lit/dark, owl asleep/awake), object
 // (jar gone, crate star, poster symbol), color (gear brass/rose,
@@ -31,7 +32,7 @@ const LEVELS = [
   { label: 'DAWN WORKSHOP', total: 8, risk: 18, next: 120, status: 'LATE!',
     sky: ['#ffe9c4', '#ffd9a0'], wall: '#f7e3bd', floor: '#c98a52',
     accent: '#0e7c86', trim: '#8a5a2b',
-    caption: 'Three events spotted — five to go!' },
+    caption: 'Three repaired — five to go!' },
   { label: 'CLOCK TOWER NOON', total: 10, risk: 47, next: 180, status: 'LATE!',
     sky: ['#cdeffd', '#a5dcf5'], wall: '#e8f2e4', floor: '#b07a4a',
     accent: '#14666e', trim: '#6e4a22',
@@ -43,7 +44,7 @@ const LEVELS = [
   { label: 'OBSERVATORY MENDED', total: 11, risk: 4, next: 90, status: 'HEALED!',
     sky: ['#3a2a72', '#241243'], wall: '#4a3a7d', floor: '#6e4a3a',
     accent: '#1fae8e', trim: '#c9a24a',
-    caption: 'Six sealed — timeline healed!' },
+    caption: 'Six repaired — seal the last one!' },
 ];
 // Portal stage and operator mood advance across the two panels: the
 // right picture is always one event later than the left.
