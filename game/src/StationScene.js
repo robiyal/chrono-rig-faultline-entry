@@ -63,7 +63,7 @@ function lampPost(a, topY, baseY, lit) {
   circ(a, topY - 41, 4.6); fill('#c9a24a'); stroke(INK, 1.8);
 }
 function stationScene(right) {
-  const v = k => right && has(k);
+  const v = k => variantShown(right, k);
   const sg = x.createLinearGradient(0, 0, 0, 150);
   sg.addColorStop(0, '#8e6cc9'); sg.addColorStop(1, '#ffb98a');
   x.fillStyle = sg; x.fillRect(0, 0, 600, 132);
@@ -122,8 +122,8 @@ function stationScene(right) {
     line(66, ry + 13, 198, ry + 13); stroke('rgba(42,26,62,.25)', 1.8);
   }
   lampPost(48, 168, 428, true);
-  lampPost(562, 168, 428, !v('lamp'));
-  portal(440, 250, 80, right ? RIGHT_STAGE[F] : LEFT_STAGE[F]);
+  lampPost(562, 168, 428, !v('lamp') || lampStutters());
+  portal(440, 250, 80, v('portal') ? RIGHT_STAGE[F] : LEFT_STAGE[F]);
   rr(372, 352, 136, 16, 5); fill('#a8763e'); stroke(INK, 2.6);
   rr(388, 368, 104, 16, 5); fill('#c98a52'); stroke(INK, 2.6);
   x.fillStyle = '#b8a6c9'; x.fillRect(0, 402, 600, 68);
@@ -144,7 +144,7 @@ function stationScene(right) {
   suitcase(316, 392, 78, 42, '#0e7c86', false);
   pigeon(348, 398, .95, v('animal') ? '#ffffff' : '#8aa3c7', v('animal'));
   pigeon(392, 416, .7, '#b8c7dd', false);
-  operator(250, 458, 1.0, right ? RIGHT_MOOD[F] : LEFT_MOOD[F]);
+  operator(250, 458, 1.0, v('mood') ? RIGHT_MOOD[F] : LEFT_MOOD[F]);
   contactShadow(250, 476, 162);
   rr(176, 414, 148, 58, 8); fill('#7a4a6e'); stroke(INK, 3);
   x.save(); rr(176, 414, 148, 58, 8); x.clip();
