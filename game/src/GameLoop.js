@@ -34,12 +34,23 @@ function scenePanel(ox, oy, right) {
   x.restore();
   rr(ox, oy, PANEL.w, PANEL.h, 18); stroke(INK, 3.6);
 }
+// A found ring locks the object as it stands AFTER healing. Every
+// target heals in place except the tower pendulum: its bob swings
+// back to the left picture's side, so the ring follows the healed
+// bob instead of floating over the empty broken-side spot. The
+// click hitbox stays on the broken-side target in the catalog.
+function ringCenter(d) {
+  return d[0] === 'pendulum'
+    ? [315 - Math.sin(.18) * 196, 150 + Math.cos(.18) * 196]
+    : [d[1], d[2]];
+}
 function foundRings(ox, oy) {
   engine.found.forEach((key, i) => {
     const d = DIFFS.find(t => t[0] === key);
-    circ(ox + d[1], oy + d[2], d[3]); stroke('rgba(255,255,255,.92)', 10);
-    circ(ox + d[1], oy + d[2], d[3]); stroke('#0d8a52', 6);
-    const bx = ox + d[1] + d[3] * .72, by = oy + d[2] - d[3] * .72;
+    const c = ringCenter(d);
+    circ(ox + c[0], oy + c[1], d[3]); stroke('rgba(255,255,255,.92)', 10);
+    circ(ox + c[0], oy + c[1], d[3]); stroke('#0d8a52', 6);
+    const bx = ox + c[0] + d[3] * .72, by = oy + c[1] - d[3] * .72;
     circ(bx, by, 16); fill('#0d8a52'); stroke('#fff', 3.4);
     txt(String(i + 1), bx, by + 1, 20, '#fff', 'center', 900);
   });
@@ -129,10 +140,14 @@ function render() {
   const g = x.createLinearGradient(0, 0, 0, 720);
   g.addColorStop(0, '#fffaf0'); g.addColorStop(1, '#ffd9a3');
   x.fillStyle = g; x.fillRect(0, 0, 1280, 720);
-  txt('CHRONO-RIG', 24, 40, 37, '#5b3a8e');
+  txt('CHRONO-RIG', 24, 40, 34, '#5b3a8e');
   txt('FAULTLINE', 24, 72, 24, '#c96f2e');
   pill(272, 14, 322, 62, '#ffffff');
-  txt(S.label, 433, 46, S.label.length > 16 ? 23 : 29, '#c0392b', 'center', 900);
+  // Header sizes step down with label length so all four capsules
+  // keep clear padding — CLOCK TOWER NOON (16 chars) must not slip
+  // into the short-label size and touch the capsule edge.
+  txt(S.label, 433, 46, S.label.length >= 18 ? 22
+    : S.label.length >= 16 ? 24 : 27, '#c0392b', 'center', 900);
   pill(602, 20, 138, 50, engine.liveRisk >= 70 ? '#c0392b'
     : engine.liveRisk <= 10 ? '#1fae6e' : '#3157c9');
   txt(S.status, 671, 46, S.status.length > 7 ? 19 : 23, '#fff', 'center', 900);
@@ -238,6 +253,10 @@ window.__chrono = {
     next: S.next, status: S.status, diffKeys: DIFFS.map(d => d[0]),
     targets: DIFFS.map(d => ({ key: d[0], x: d[1], y: d[2], r: d[3],
       found: engine.found.includes(d[0]) })),
+    ringCenters: engine.found.map((key, i) => {
+      const d = DIFFS.find(t => t[0] === key), c = ringCenter(d);
+      return { n: i + 1, key, x: c[0], y: c[1], r: d[3] };
+    }),
   }),
 };
 requestAnimationFrame(frame);
