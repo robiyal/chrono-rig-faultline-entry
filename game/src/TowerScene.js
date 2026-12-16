@@ -45,7 +45,7 @@ function bell(a, b, s, tilt, star) {
   circ(a + 20 * s, b + 120 * s, 2 * s); fill('#ffb3ab');
 }
 function towerScene(right) {
-  const v = k => right && has(k);
+  const v = k => variantShown(right, k);
   x.fillStyle = S.floor; x.fillRect(0, 402, 600, 118);
   x.strokeStyle = 'rgba(42,26,62,.32)';
   for (let i = 0; i < 6; i++) { line(0, 420 + i * 18, 600, 420 + i * 18); x.stroke(); }
@@ -104,7 +104,7 @@ function towerScene(right) {
   jar(30, 272, 26, 34, '#9b7ede'); jar(62, 266, 28, 40, '#4fe3a5');
   jar(96, 272, 26, 34, '#ff6b6b');
   gear(34, 362, 18, '#c98a3c', 8, .3); jar(66, 352, 22, 30, '#ffd93d');
-  portal(150, 275, 84, right ? RIGHT_STAGE[F] : LEFT_STAGE[F]);
+  portal(150, 275, 84, v('portal') ? RIGHT_STAGE[F] : LEFT_STAGE[F]);
   crate(486, 428, 70, 56, false);
   crate(506, 386, 54, 44, false);
   line(520, 424, 574, 424); stroke('#6e4525', 7);
@@ -117,7 +117,7 @@ function towerScene(right) {
   rr(374, 456, 56, 20, 6); fill('#6e4525'); stroke(INK, 2.4);
   circ(402, 466, 9); fill('#c98a3c'); stroke(INK, 2.2);
   circ(402, 466, 3.4); fill(INK);
-  operator(452, 462, 1.02, right ? RIGHT_MOOD[F] : LEFT_MOOD[F]);
+  operator(452, 462, 1.02, v('mood') ? RIGHT_MOOD[F] : LEFT_MOOD[F]);
   contactShadow(230, 476, 118);
   rr(178, 404, 104, 12, 5); fill('#b07a45'); stroke(INK, 2.4);
   x.fillStyle = '#c98a52'; x.fillRect(181, 406, 98, 4);
