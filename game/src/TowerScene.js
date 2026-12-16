@@ -16,13 +16,33 @@ function bell(a, b, s, tilt, star) {
   x.quadraticCurveTo(-24 * s, -16 * s, 0, -20 * s);
   x.quadraticCurveTo(24 * s, -16 * s, 26 * s, 26 * s);
   x.closePath(); fill('#e8b64c'); stroke(INK, 3);
-  x.fillStyle = 'rgba(255,255,255,.4)'; x.fillRect(-18 * s, -8 * s, 9 * s, 30 * s);
+  x.save(); x.clip();
+  x.fillStyle = 'rgba(0,0,0,.18)'; x.fillRect(8 * s, -22 * s, 20 * s, 52 * s);
+  x.fillStyle = 'rgba(255,255,255,.5)'; x.fillRect(-19 * s, -14 * s, 8 * s, 38 * s);
+  [-6, 6, 17].forEach(yy => {
+    x.beginPath(); x.moveTo(-27 * s, yy * s);
+    x.quadraticCurveTo(0, (yy + 6) * s, 27 * s, yy * s);
+    stroke('rgba(138,90,43,.75)', 2.4 * s);
+  });
+  for (let i = 0; i < 7; i++) {
+    circ((-18 + i * 6) * s, 11 * s, 1.8 * s); fill('rgba(138,90,43,.8)');
+  }
+  x.restore();
+  circ(0, -24 * s, 6 * s); fill('#8a5a2b'); stroke(INK, 2.2);
   rr(-30 * s, 24 * s, 60 * s, 10 * s, 4 * s); fill('#c98a3c'); stroke(INK, 2.6);
-  circ(0, 42 * s, 8 * s); fill('#8a5a2b'); stroke(INK, 2.2);
+  line(-30 * s, 29 * s, 30 * s, 29 * s); stroke('rgba(255,255,255,.5)', 2);
+  line(0, 34 * s, 0, 40 * s); stroke(INK, 3.4 * s);
+  circ(0, 44 * s, 8 * s); fill('#8a5a2b'); stroke(INK, 2.2);
+  circ(-2.5 * s, 41 * s, 2.4 * s); fill('#ffe1a0');
   if (star) txt('★', 0, 2 * s, 30 * s, '#fff3d6', 'center', 900);
   x.restore();
   line(a + 16 * s, b + 30 * s, a + 22 * s, b + 118 * s); stroke('#8a5a2b', 3.4);
-  circ(a + 22 * s, b + 122 * s, 6 * s); fill('#c0392b'); stroke(INK, 2);
+  for (let i = 0; i < 6; i++) {
+    const ry = b + (44 + i * 13) * s, rx = a + (17 + i * .9) * s;
+    line(rx - 3, ry, rx + 3, ry + 5); stroke('rgba(60,36,18,.7)', 1.8);
+  }
+  circ(a + 22 * s, b + 122 * s, 6.5 * s); fill('#c0392b'); stroke(INK, 2);
+  circ(a + 20 * s, b + 120 * s, 2 * s); fill('#ffb3ab');
 }
 function towerScene(right) {
   const v = k => right && has(k);
@@ -44,7 +64,7 @@ function towerScene(right) {
   ell(178, 150, 26, 13); fill('#fff'); stroke(INK, 2.2);
   if (!v('window')) { ell(234, 176, 22, 11); fill('#fff'); stroke(INK, 2.2); }
   else txt('✦', 234, 176, 28, '#f0a832', 'center', 900);
-  rr(140, 252, 130, 12, 5); fill(S.trim); stroke(INK, 2.4);
+  shelf(140, 252, 130);
   jar(150, 218, 26, 34, '#ff8fab');
   if (!v('jar')) jar(186, 212, 28, 40, '#3fb6c9');
   else {
@@ -62,26 +82,50 @@ function towerScene(right) {
   clockFace(315, 105, 44, v('clock') ? 11 : 12, v('clock') ? 55 : 0);
   const ang = (v('pendulum') ? 1 : -1) * .18;
   const bx = 315 + Math.sin(ang) * 196, by = 150 + Math.cos(ang) * 196;
+  ell(bx, 492, 52, 9); fill('rgba(42,26,62,.25)');
   line(315, 150, bx, by); stroke('#8a5a2b', 7); stroke(INK, 1.6);
+  for (let i = 1; i < 6; i++) {
+    const px = 315 + (bx - 315) * i / 6, py = 150 + (by - 150) * i / 6;
+    circ(px, py, 4.6); fill('#c98a3c'); stroke(INK, 1.6);
+  }
   circ(bx, by, 43); fill('#e8b64c'); stroke(INK, 3.4);
+  circ(bx, by, 36); stroke('rgba(138,90,43,.8)', 3);
   circ(bx, by, 29); fill('#c98a3c'); stroke(INK, 2.4);
+  for (let i = 0; i < 12; i++) {
+    const t = i / 12 * Math.PI * 2;
+    line(bx + Math.cos(t) * 31, by + Math.sin(t) * 31,
+         bx + Math.cos(t) * 35, by + Math.sin(t) * 35);
+    stroke('rgba(255,243,214,.85)', 2.2);
+  }
   txt('◷', bx, by + 2, 40, '#fff3d6', 'center', 900);
-  rr(22, 306, 128, 11, 5); fill(S.trim); stroke(INK, 2.4);
+  x.beginPath(); x.arc(bx - 14, by - 16, 24, Math.PI * 1.05, Math.PI * 1.45);
+  stroke('rgba(255,255,255,.7)', 4);
+  shelf(22, 306, 128);
   jar(30, 272, 26, 34, '#9b7ede'); jar(62, 266, 28, 40, '#4fe3a5');
   jar(96, 272, 26, 34, '#ff6b6b');
   gear(34, 362, 18, '#c98a3c', 8, .3); jar(66, 352, 22, 30, '#ffd93d');
   portal(150, 275, 84, right ? RIGHT_STAGE[F] : LEFT_STAGE[F]);
   crate(486, 428, 70, 56, false);
-  rr(506, 388, 54, 42, 6); fill('#c98a52'); stroke(INK, 2.8);
-  owl(516, 392, .85, v('animal'));
-  line(398, 462, 424, 368); stroke('#8a5a2b', 9);
+  crate(506, 386, 54, 44, false);
+  line(520, 424, 574, 424); stroke('#6e4525', 7);
+  owl(546, 388, .85, v('animal'));
+  contactShadow(402, 478, 76);
+  line(398, 462, 424, 368); stroke('#8a5a2b', 9); stroke(INK, 1.6);
+  line(402, 440, 420, 376); stroke('rgba(255,225,160,.65)', 3);
   circ(426, 362, 13); fill('#c0392b'); stroke(INK, 2.8);
-  rr(380, 458, 44, 16, 6); fill('#6e4525'); stroke(INK, 2.4);
+  circ(421, 357, 4); fill('#ffb3ab');
+  rr(374, 456, 56, 20, 6); fill('#6e4525'); stroke(INK, 2.4);
+  circ(402, 466, 9); fill('#c98a3c'); stroke(INK, 2.2);
+  circ(402, 466, 3.4); fill(INK);
   operator(452, 462, 1.02, right ? RIGHT_MOOD[F] : LEFT_MOOD[F]);
-  rr(178, 404, 104, 12, 5); fill(S.trim); stroke(INK, 2.4);
-  line(190, 416, 182, 470); line(270, 416, 278, 470); stroke(INK, 4);
+  contactShadow(230, 476, 118);
+  rr(178, 404, 104, 12, 5); fill('#b07a45'); stroke(INK, 2.4);
+  x.fillStyle = '#c98a52'; x.fillRect(181, 406, 98, 4);
+  line(190, 416, 182, 470); line(270, 416, 278, 470); stroke('#6e4525', 6);
+  line(186, 446, 274, 446); stroke('#6e4525', 4);
   worker(228, 392, .9, '#ff8c42', '#8a5a3b', v('hat') ? null : '#3157c9', 'wrench');
   worker(352, 494, .86, '#7ed957', '#6e4525', null, 'jar');
   plant(40, 458, .78, false);
+  shelf(568, 360, 32);
   jar(578, 330, 20, 28, '#ff8fab'); gear(24, 238, 15, '#b08968', 8, .9);
 }
