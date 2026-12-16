@@ -218,7 +218,9 @@ function worker(a, b, s, shirt, skin, hat, tool) {
   }
 }
 function operatorArm(a, b, s, side, hx, hy) {
-  line(a + side * 44 * s, b - 84 * s, hx, hy); stroke('#0e7c86', 17 * s);
+  line(a + side * 44 * s, b - 84 * s, hx, hy); stroke('#0799a8', 17 * s);
+  line(a + side * 44 * s, b - 88 * s, hx, hy - 4 * s);
+  stroke('rgba(255,220,150,.55)', 5 * s);
   circ(hx, hy, 10 * s); fill('#f2b98a'); stroke(INK, 2.4);
 }
 function operatorLegs(a, b, s) {
@@ -262,10 +264,32 @@ function operatorLegs(a, b, s) {
   });
 }
 function operator(a, b, s, mood) {
+  // Warm halo behind the operator lifts the teal coat off the wall at
+  // thumbnail size; identical on both panels, never a difference.
+  const halo = x.createRadialGradient(a, b - 84 * s, 18 * s, a, b - 84 * s, 118 * s);
+  halo.addColorStop(0, 'rgba(255,238,196,.55)');
+  halo.addColorStop(1, 'rgba(255,238,196,0)');
+  ell(a, b - 84 * s, 92 * s, 118 * s); fill(halo);
   operatorLegs(a, b, s);
-  rr(a - 46 * s, b - 96 * s, 92 * s, 82 * s, 20 * s); fill('#0e7c86'); stroke(INK, 3.4);
-  x.fillStyle = 'rgba(0,0,0,.16)'; x.fillRect(a + 16 * s, b - 96 * s, 30 * s, 82 * s);
-  x.fillStyle = 'rgba(255,190,90,.35)'; x.fillRect(a - 46 * s, b - 96 * s, 14 * s, 82 * s);
+  rr(a - 46 * s, b - 96 * s, 92 * s, 82 * s, 20 * s); fill('#0799a8'); stroke(INK, 3.4);
+  x.save(); rr(a - 46 * s, b - 96 * s, 92 * s, 82 * s, 20 * s); x.clip();
+  x.fillStyle = 'rgba(0,60,80,.20)'; x.fillRect(a + 18 * s, b - 96 * s, 28 * s, 82 * s);
+  x.fillStyle = 'rgba(255,205,110,.45)'; x.fillRect(a - 46 * s, b - 96 * s, 15 * s, 82 * s);
+  // Coat lapels, centre seam and hem stitching so the torso reads as
+  // a worn garment rather than a flat sticker block.
+  x.beginPath(); x.moveTo(a - 22 * s, b - 96 * s); x.lineTo(a, b - 66 * s);
+  x.lineTo(a - 34 * s, b - 62 * s); x.closePath(); fill('#0bb3c4');
+  x.beginPath(); x.moveTo(a + 22 * s, b - 96 * s); x.lineTo(a, b - 66 * s);
+  x.lineTo(a + 34 * s, b - 62 * s); x.closePath(); fill('#067d8f');
+  line(a, b - 66 * s, a, b - 14 * s); stroke('rgba(42,26,62,.5)', 2.4);
+  x.setLineDash([5 * s, 4 * s]);
+  line(a - 40 * s, b - 20 * s, a + 40 * s, b - 20 * s);
+  stroke('rgba(255,240,200,.8)', 2.2); x.setLineDash([]);
+  x.restore();
+  rr(a - 46 * s, b - 96 * s, 92 * s, 82 * s, 20 * s); stroke(INK, 3.4);
+  // Brass collar clasp where the lapels meet.
+  circ(a, b - 68 * s, 6 * s); fill('#e0a83c'); stroke(INK, 2.2);
+  circ(a - 2 * s, b - 70 * s, 2 * s); fill('#fff3d6');
   rr(a - 34 * s, b - 60 * s, 68 * s, 44 * s, 8 * s); fill('#c98a3c'); stroke(INK, 3);
   line(a - 34 * s, b - 38 * s, a + 34 * s, b - 38 * s);
   line(a - 34 * s, b - 26 * s, a + 34 * s, b - 26 * s); stroke('#8a5a2b', 3);
@@ -296,11 +320,31 @@ function operator(a, b, s, mood) {
     line(a + 80 * s, b - 56 * s, a + 104 * s, b - 84 * s); stroke('#7d8aa0', 8 * s);
     circ(a + 107 * s, b - 87 * s, 10 * s); stroke('#7d8aa0', 6 * s);
   }
+  circ(a - 40 * s, b - 128 * s, 8 * s); fill('#f2b98a'); stroke(INK, 2.4);
+  circ(a + 40 * s, b - 128 * s, 8 * s); fill('#f2b98a'); stroke(INK, 2.4);
   circ(a, b - 132 * s, 40 * s); fill('#f7c79b'); stroke(INK, 3.4);
+  // Soft cheek shading on the shadow side of the face.
+  x.save(); circ(a, b - 132 * s, 40 * s); x.clip();
+  x.fillStyle = 'rgba(210,120,70,.20)';
+  x.fillRect(a + 18 * s, b - 172 * s, 24 * s, 80 * s);
+  x.fillStyle = 'rgba(255,230,190,.35)';
+  x.fillRect(a - 40 * s, b - 172 * s, 16 * s, 80 * s);
+  x.restore();
   x.beginPath(); x.arc(a, b - 148 * s, 41 * s, Math.PI * 1.02, Math.PI * 1.98);
   x.lineTo(a + 40 * s, b - 128 * s); x.lineTo(a - 40 * s, b - 128 * s);
   x.closePath(); fill('#4a2c1a'); stroke(INK, 2.6);
+  // Hair strands catching the light, swept toward the bun.
+  x.beginPath(); x.arc(a - 6 * s, b - 150 * s, 34 * s, Math.PI * 1.12, Math.PI * 1.62);
+  stroke('rgba(255,190,120,.65)', 4 * s);
+  x.beginPath(); x.arc(a + 4 * s, b - 152 * s, 30 * s, Math.PI * 1.3, Math.PI * 1.78);
+  stroke('rgba(255,190,120,.4)', 3 * s);
   circ(a, b - 176 * s, 17 * s); fill('#4a2c1a'); stroke(INK, 2.6);
+  x.beginPath(); x.arc(a - 3 * s, b - 178 * s, 11 * s, Math.PI * 1.1, Math.PI * 1.7);
+  stroke('rgba(255,190,120,.6)', 3.4 * s);
+  // Goggle strap running round the hair to both ears.
+  line(a - 34 * s, b - 160 * s, a - 42 * s, b - 146 * s);
+  line(a + 34 * s, b - 160 * s, a + 42 * s, b - 146 * s);
+  stroke('#8a5a2b', 6 * s);
   circ(a - 19 * s, b - 160 * s, 15 * s);
   fill('rgba(120,230,255,.85)'); stroke('#c98a3c', 5 * s);
   circ(a + 19 * s, b - 160 * s, 15 * s);
@@ -334,6 +378,10 @@ function operator(a, b, s, mood) {
   line(a, b - 118 * s, a - 3 * s, b - 108 * s); stroke('rgba(42,26,62,.55)', 2.2);
   ell(a - 27 * s, b - 108 * s, 8 * s, 5 * s); fill('rgba(255,120,120,.45)');
   ell(a + 27 * s, b - 108 * s, 8 * s, 5 * s); fill('rgba(255,120,120,.45)');
+  // Freckles across the nose bridge.
+  [[-10, -112], [-4, -110], [3, -111], [9, -112], [-7, -107], [6, -107]]
+    .forEach(p => { circ(a + p[0] * s, b + p[1] * s, 1.5 * s);
+      fill('rgba(160,90,50,.7)'); });
   // Rim light from the portal catches the operator's portal-facing
   // edge; its colour follows the healed or cracked portal stage.
   const portalStage = variantShown(RENDER_RIGHT, 'portal')
