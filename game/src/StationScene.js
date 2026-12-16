@@ -2,19 +2,65 @@
 // timetable row cancelled, right lamp dark, poster flipped, pigeon
 // white, one bulb blue, operator shocked behind the ticket counter.
 function suitcase(a, b, w, h, c, star) {
+  // Leather suitcase: stitched seams, corner protectors, brass
+  // latches, travel stickers, grip handle with mounts, floor shadow.
+  contactShadow(a + w / 2, b + h + 3, w * 1.02);
   rr(a, b, w, h, 8); fill(c); stroke(INK, 2.8);
-  line(a + w * .28, b, a + w * .28, b + h);
-  line(a + w * .72, b, a + w * .72, b + h); stroke('rgba(42,26,62,.55)', 5);
-  rr(a + w / 2 - 14, b - 10, 28, 12, 5); stroke(INK, 3.4);
+  x.save(); rr(a, b, w, h, 8); x.clip();
+  x.fillStyle = 'rgba(0,0,0,.18)'; x.fillRect(a + w * .68, b, w * .32, h);
+  x.fillStyle = 'rgba(255,255,255,.22)'; x.fillRect(a + 4, b + 3, w - 8, 6);
+  x.setLineDash([5, 4]);
+  rr(a + 6, b + 6, w - 12, h - 12, 6); stroke('rgba(255,243,214,.75)', 1.8);
+  x.setLineDash([]);
+  x.restore();
+  [a + w * .28, a + w * .72].forEach(sx => {
+    x.fillStyle = '#6e4525'; x.fillRect(sx - 5, b, 10, h);
+    stroke(INK, 1.8); x.strokeRect(sx - 5, b, 10, h);
+    rr(sx - 7, b + h * .38, 14, 13, 3); fill('#c9a24a'); stroke(INK, 2);
+    circ(sx, b + h * .38 + 6.5, 2.6); fill(INK);
+  });
+  [[a + 2, b + 2], [a + w - 14, b + 2], [a + 2, b + h - 14],
+   [a + w - 14, b + h - 14]].forEach(p => {
+    rr(p[0], p[1], 12, 12, 4); fill('#5a4a6e'); stroke(INK, 1.8);
+  });
+  rr(a + w / 2 - 16, b - 11, 32, 13, 6); fill('#6e4525'); stroke(INK, 2.6);
+  x.fillStyle = 'rgba(255,255,255,.3)'; x.fillRect(a + w / 2 - 12, b - 9, 24, 3);
+  rr(a + w / 2 - 20, b - 3, 8, 8, 2); fill('#c9a24a'); stroke(INK, 1.8);
+  rr(a + w / 2 + 12, b - 3, 8, 8, 2); fill('#c9a24a'); stroke(INK, 1.8);
+  ell(a + w * .16, b + h * .68, 9, 6); fill('#fff3d6'); stroke(INK, 1.6);
+  txt('✈', a + w * .16, b + h * .68 + 1, 10, '#3157c9', 'center', 900);
+  rr(a + w * .8, b + h * .6, 15, 11, 2); fill('#ffd93d'); stroke(INK, 1.6);
+  line(a + w * .8 + 3, b + h * .6 + 4, a + w * .8 + 12, b + h * .6 + 4);
+  stroke('rgba(42,26,62,.6)', 1.6);
   if (star) txt('★', a + w / 2, b + h / 2 + 1, 30, '#ffd93d', 'center', 900);
 }
 function lampPost(a, topY, baseY, lit) {
-  line(a, topY + 16, a, baseY); stroke(INK, 6);
-  line(a - 16, baseY, a + 16, baseY); stroke(INK, 6);
-  circ(a, topY, 19); fill(lit ? '#ffe9a0' : '#5a4a6e'); stroke(INK, 3);
-  if (lit) { circ(a, topY, 30); fill('rgba(255,214,110,.4)'); circ(a, topY, 10); fill('#fff6d6'); }
-  x.beginPath(); x.moveTo(a - 24, topY - 14); x.lineTo(a + 24, topY - 14);
-  x.lineTo(a, topY - 36); x.closePath(); fill('#3157c9'); stroke(INK, 2.6);
+  // Cast-iron platform lamp: fluted post, ladder bar, caged glass
+  // lantern with visible filament bulb, cap finial, stepped base.
+  contactShadow(a, baseY + 4, 52);
+  if (lit) { circ(a, topY, 34); fill('rgba(255,214,110,.38)'); }
+  line(a, topY + 18, a, baseY - 14); stroke('#3a2c52', 8);
+  line(a - 2, topY + 20, a - 2, baseY - 16); stroke('rgba(255,255,255,.35)', 2.4);
+  line(a - 14, topY + 74, a + 14, topY + 74); stroke('#3a2c52', 5);
+  rr(a - 13, baseY - 26, 26, 14, 4); fill('#3a2c52'); stroke(INK, 2.2);
+  rr(a - 19, baseY - 13, 38, 13, 4); fill('#4a3a66'); stroke(INK, 2.2);
+  x.beginPath(); x.moveTo(a - 17, topY + 20); x.lineTo(a + 17, topY + 20);
+  x.lineTo(a + 13, topY - 16); x.lineTo(a - 13, topY - 16);
+  x.closePath(); fill(lit ? '#ffe9a0' : '#6e6484'); stroke(INK, 2.8);
+  [-9, 0, 9].forEach(dx => {
+    line(a + dx * .8, topY - 15, a + dx, topY + 19);
+    stroke('rgba(42,26,62,.55)', 2);
+  });
+  circ(a, topY + 2, 9); fill(lit ? '#fff6d6' : '#9a92ad'); stroke(INK, 2);
+  if (lit) {
+    x.beginPath(); x.moveTo(a - 4, topY + 6);
+    x.quadraticCurveTo(a, topY - 6, a + 4, topY + 6);
+    stroke('#e8a13c', 2.4);
+  }
+  x.beginPath(); x.moveTo(a - 25, topY - 14); x.lineTo(a + 25, topY - 14);
+  x.lineTo(a, topY - 38); x.closePath(); fill('#3157c9'); stroke(INK, 2.6);
+  line(a - 25, topY - 14, a, topY - 38); stroke('rgba(255,255,255,.45)', 2.4);
+  circ(a, topY - 41, 4.6); fill('#c9a24a'); stroke(INK, 1.8);
 }
 function stationScene(right) {
   const v = k => right && has(k);
@@ -33,8 +79,15 @@ function stationScene(right) {
   x.quadraticCurveTo(300, 158, 580, 100); stroke(INK, 2.6);
   for (let i = 0; i < 9; i++) {
     const t = i / 8, bx = 20 + t * 560, by = 116 + Math.sin(t * Math.PI) * 26 - t * 16;
-    circ(bx, by + 12, 8); fill(v('bulbs') && i === 7 ? '#3157c9' : '#ffe9a0');
-    stroke(INK, 2);
+    const blue = v('bulbs') && i === 7;
+    line(bx, by, bx, by + 6); stroke(INK, 2.6);
+    rr(bx - 4, by + 4, 8, 7, 2); fill('#5a4a6e'); stroke(INK, 1.6);
+    if (!blue) { circ(bx, by + 15, 13); fill('rgba(255,224,150,.4)'); }
+    circ(bx, by + 15, 8); fill(blue ? '#3157c9' : '#ffe9a0'); stroke(INK, 2);
+    x.beginPath(); x.moveTo(bx - 3, by + 18);
+    x.quadraticCurveTo(bx, by + 10, bx + 3, by + 18);
+    stroke(blue ? '#bcd2ff' : '#e8a13c', 1.8);
+    circ(bx - 3, by + 12, 2); fill('rgba(255,255,255,.85)');
   }
   [14, 288, 572].forEach(px => {
     x.fillStyle = '#7a4a6e'; x.fillRect(px, 128, 22, 282);
@@ -44,12 +97,22 @@ function stationScene(right) {
   line(212, 104, 212, 126); line(388, 98, 388, 120); stroke(INK, 3.4);
   rr(196, 124, 208, 46, 10); fill('#3157c9'); stroke(INK, 3.2);
   txt('PORTAL STATION', 300, 148, 25, '#fff', 'center', 900);
-  rr(262, 184, 76, 48, 7); fill(v('poster') ? '#3157c9' : '#ffb84d'); stroke(INK, 3);
+  rr(258, 180, 84, 56, 7); fill('#6e4525'); stroke(INK, 3);
+  rr(264, 186, 72, 44, 5); fill(v('poster') ? '#3157c9' : '#ffb84d'); stroke(INK, 2);
+  x.fillStyle = 'rgba(255,255,255,.28)'; x.fillRect(268, 189, 64, 7);
+  circ(268, 190, 3); fill('#d7dee8'); stroke(INK, 1.4);
+  circ(332, 190, 3); fill('#d7dee8'); stroke(INK, 1.4);
   txt(v('poster') ? '★' : '◷', 300, 209, 34, '#fff', 'center', 900);
+  line(282, 224, 318, 224); stroke('rgba(255,255,255,.75)', 2.4);
   line(110, 128, 110, 118); stroke(INK, 4);
   clockFace(110, 152, 32, v('clock') ? 11 : 6, v('clock') ? 55 : 30);
-  rr(56, 210, 152, 126, 8); fill('#fff8e8'); stroke(INK, 3.2);
-  rr(56, 210, 152, 34, 8); fill('#c96f2e'); stroke(INK, 2.4);
+  ell(132, 340, 82, 7); fill('rgba(42,26,62,.25)');
+  rr(52, 206, 160, 134, 9); fill('#6e4525'); stroke(INK, 3.2);
+  rr(58, 212, 148, 122, 7); fill('#fff8e8'); stroke(INK, 2);
+  circ(66, 220, 3.4); fill('#d7dee8'); stroke(INK, 1.4);
+  circ(198, 220, 3.4); fill('#d7dee8'); stroke(INK, 1.4);
+  rr(58, 212, 148, 32, 7); fill('#c96f2e'); stroke(INK, 2.2);
+  x.fillStyle = 'rgba(255,255,255,.3)'; x.fillRect(62, 215, 140, 6);
   txt('TIMES', 132, 228, 25, '#fff', 'center', 900);
   for (let i = 0; i < 3; i++) {
     const ry = 264 + i * 27, bad = v('timetable') && i === 2;
@@ -82,9 +145,23 @@ function stationScene(right) {
   pigeon(348, 398, .95, v('animal') ? '#ffffff' : '#8aa3c7', v('animal'));
   pigeon(392, 416, .7, '#b8c7dd', false);
   operator(250, 458, 1.0, right ? RIGHT_MOOD[F] : LEFT_MOOD[F]);
+  contactShadow(250, 476, 162);
   rr(176, 414, 148, 58, 8); fill('#7a4a6e'); stroke(INK, 3);
-  rr(176, 414, 148, 16, 8); fill('#c9a24a'); stroke(INK, 2.4);
-  txt('TICKETS', 250, 448, 19, '#fff', 'center', 900);
+  x.save(); rr(176, 414, 148, 58, 8); x.clip();
+  for (let i = 0; i < 5; i++) {
+    x.fillStyle = i % 2 ? 'rgba(0,0,0,.12)' : 'rgba(255,255,255,.07)';
+    x.fillRect(176 + i * 30, 414, 30, 58);
+  }
+  x.restore();
+  rr(176, 410, 148, 17, 8); fill('#c9a24a'); stroke(INK, 2.4);
+  x.fillStyle = 'rgba(255,255,255,.45)'; x.fillRect(182, 413, 136, 4);
+  rr(196, 434, 108, 30, 6); fill('#5b3a8e'); stroke(INK, 2.2);
+  txt('TICKETS', 250, 450, 19, '#fff', 'center', 900);
+  rr(286, 398, 34, 14, 3); fill('#fff3d6'); stroke(INK, 2);
+  txt('★', 303, 406, 13, '#c96f2e', 'center', 900);
+  circ(196, 424, 7); fill('#c9a24a'); stroke(INK, 2);
+  txt('◷', 196, 425, 11, '#5b3a8e', 'center', 900);
   worker(158, 480, .84, '#ffd93d', '#8a5a3b', '#c0392b', 'wrench');
+  shelf(568, 382, 32);
   jar(580, 352, 20, 28, '#ff8fab'); gear(24, 300, 15, '#c98a3c', 8, .2);
 }
