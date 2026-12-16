@@ -8,10 +8,10 @@
 // earn the TIMELINE HEALED! stamp. NEXT is the next find's pay.
 const PANEL = { leftX: 24, rightX: 656, y: 92, w: 600, h: 520 };
 const BUTTONS = [
-  { id: 'restart', label: 'RESTART', x: 884, y: 656, w: 92, h: 46, c: '#7ed957' },
-  { id: 'hint', label: 'HINT', x: 982, y: 656, w: 92, h: 46, c: '#ffd93d' },
-  { id: 'zoom', label: 'ZOOM', x: 1080, y: 656, w: 92, h: 46, c: '#3fb6c9' },
-  { id: 'sound', label: 'SOUND', x: 1178, y: 656, w: 92, h: 46, c: '#ff9fbe' },
+  { id: 'restart', label: 'RESTART', x: 884, y: 664, w: 92, h: 44, c: '#b388ff' },
+  { id: 'hint', label: 'HINT', x: 982, y: 664, w: 92, h: 44, c: '#ffd93d' },
+  { id: 'zoom', label: 'ZOOM', x: 1080, y: 664, w: 92, h: 44, c: '#3fb6c9' },
+  { id: 'sound', label: 'SOUND', x: 1178, y: 664, w: 92, h: 44, c: '#ff9fbe' },
 ];
 const engine = {
   level: 0, found: [], hearts: 3, score: 0, zoomOn: true, soundOn: true,
