@@ -6,6 +6,25 @@
 function portal(a, b, r, stage) {
   const cols = [['#7fe7ff', '#1b9fd8'], ['#c9a7ff', '#7a4fd0'],
     ['#ff9d9d', '#d83a4a'], ['#9dffc9', '#1fae6e']][stage];
+  // Portal light spills onto wall and floor; orbiting motes turn to
+  // angry sparks while the faultline stage is cracked.
+  const spill = x.createRadialGradient(a, b, r * .4, a, b, r * 2.15);
+  spill.addColorStop(0, cols[0] + '55');
+  spill.addColorStop(1, cols[0] + '00');
+  circ(a, b, r * 2.15); fill(spill);
+  ell(a, Math.min(496, b + r + 74), r * 1.55, 24);
+  fill(cols[0] + '44');
+  for (let i = 0; i < 14; i++) {
+    const t = NOW / (stage === 2 ? 420 : 900) + i * 2.4;
+    const orbit = r * (1.18 + (i % 4) * .13);
+    const px = a + Math.cos(t) * orbit, py = b + Math.sin(t) * orbit * .82;
+    circ(px, py, stage === 2 ? 3.6 : 2.8);
+    fill(stage === 2 ? '#ffd93d' : cols[0]);
+    if (stage === 2) {
+      line(px - 6, py, px + 6, py); line(px, py - 6, px, py + 6);
+      stroke('rgba(255,217,61,.75)', 1.8);
+    }
+  }
   circ(a, b, r + 16); fill('#c98a3c'); stroke(INK, 3.6);
   for (let i = 0; i < 12; i++) {
     const t = i / 12 * Math.PI * 2;
