@@ -9,11 +9,11 @@ function portal(a, b, r, stage) {
   // Portal light spills onto wall and floor; orbiting motes turn to
   // angry sparks while the faultline stage is cracked.
   const spill = x.createRadialGradient(a, b, r * .4, a, b, r * 2.15);
-  spill.addColorStop(0, cols[0] + '55');
+  spill.addColorStop(0, cols[0] + '80');
   spill.addColorStop(1, cols[0] + '00');
   circ(a, b, r * 2.15); fill(spill);
   ell(a, Math.min(496, b + r + 74), r * 1.55, 24);
-  fill(cols[0] + '44');
+  fill(cols[0] + '66');
   for (let i = 0; i < 14; i++) {
     const t = NOW / (stage === 2 ? 420 : 900) + i * 2.4;
     const orbit = r * (1.18 + (i % 4) * .13);
