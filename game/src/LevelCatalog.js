@@ -1,4 +1,27 @@
-// Chrono-Rig Faultline — level catalog.
+// Chrono-Rig Faultline — spot-the-difference time-repair for desktop
+// browser (keyboard and mouse). Hook: the right picture is one event
+// later than the left; spot what time broke, mend the portal stage by
+// stage, and watch RISK fall from 81% to a healed 4%.
+// Core loop: compare two panels -> click an event difference -> NEXT
+// points paid, numbered badge proves the count -> finish the level ->
+// next location, portal one stage worse until it heals.
+// Four key features: three hearts forgive misses; RISK feedback lives
+// on the panel frame (vignette and corner cracks, clean glow healed);
+// zoom loupe magnifies the right scene a real 1.5x; hint pulses the
+// next target. Status text lives in HUD pills, never in the artwork,
+// so UI state and click targets can never be confused.
+// Pacing: difference counts 8/10/9/11 grow with scene density, not
+// punishment; RISK 18/47/81/4 is the faultline arc — calm shift,
+// gears awake, faultline open, timeline healed.
+// Difference taxonomy, all represented in the frames: state (portal
+// stage, operator mood, lamp lit/dark, owl asleep/awake), object
+// (jar gone, crate star, poster symbol), color (gear brass/rose,
+// animal orange/white, rug teal/pink), shape/position (pendulum side,
+// clock hands, timetable row cancelled, moon crescent/full).
+// Hitbox edge cases: clicks resolve to the nearest unfound target
+// within its ring radius (minimum 38px); HUD buttons are checked
+// first and never count as misses; clicks outside both panels are
+// ignored; found targets cannot be re-clicked or double-counted.
 // Four locations, one faultline: the portal cracks a stage further in
 // every level until the observatory shift seals it. Each level declares
 // its difference targets as [key, x, y, ringRadius] in panel-local
