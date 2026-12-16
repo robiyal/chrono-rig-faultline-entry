@@ -145,18 +145,21 @@ function stationScene(right) {
   pigeon(348, 398, .95, v('animal') ? '#ffffff' : '#8aa3c7', v('animal'));
   pigeon(392, 416, .7, '#b8c7dd', false);
   operator(250, 458, 1.0, v('mood') ? RIGHT_MOOD[F] : LEFT_MOOD[F]);
-  contactShadow(250, 476, 162);
-  rr(176, 414, 148, 58, 8); fill('#7a4a6e'); stroke(INK, 3);
-  x.save(); rr(176, 414, 148, 58, 8); x.clip();
+  // The counter front stops at knee height on two wooden posts, so
+  // the operator's trouser legs and boots stay readable beneath it.
+  rr(184, 450, 12, 34, 3); fill('#6e4525'); stroke(INK, 2.4);
+  rr(304, 450, 12, 34, 3); fill('#6e4525'); stroke(INK, 2.4);
+  rr(176, 414, 148, 38, 8); fill('#7a4a6e'); stroke(INK, 3);
+  x.save(); rr(176, 414, 148, 38, 8); x.clip();
   for (let i = 0; i < 5; i++) {
     x.fillStyle = i % 2 ? 'rgba(0,0,0,.12)' : 'rgba(255,255,255,.07)';
-    x.fillRect(176 + i * 30, 414, 30, 58);
+    x.fillRect(176 + i * 30, 414, 30, 38);
   }
   x.restore();
   rr(176, 410, 148, 17, 8); fill('#c9a24a'); stroke(INK, 2.4);
   x.fillStyle = 'rgba(255,255,255,.45)'; x.fillRect(182, 413, 136, 4);
-  rr(196, 434, 108, 30, 6); fill('#5b3a8e'); stroke(INK, 2.2);
-  txt('TICKETS', 250, 450, 19, '#fff', 'center', 900);
+  rr(202, 426, 96, 22, 6); fill('#5b3a8e'); stroke(INK, 2.2);
+  txt('TICKETS', 250, 437, 16, '#fff', 'center', 900);
   rr(286, 398, 34, 14, 3); fill('#fff3d6'); stroke(INK, 2);
   txt('★', 303, 406, 13, '#c96f2e', 'center', 900);
   circ(196, 424, 7); fill('#c9a24a'); stroke(INK, 2);
