@@ -30,20 +30,20 @@
 // conspicuous visual change in a scene is a counted target.
 const LEVELS = [
   { label: 'DAWN WORKSHOP', total: 8, risk: 18, next: 120, status: 'LATE!',
-    sky: ['#ffe9c4', '#ffd9a0'], wall: '#f7e3bd', floor: '#c98a52',
-    accent: '#0e7c86', trim: '#8a5a2b',
+    sky: ['#fff6d8', '#ffc978'], wall: '#ffe9b8', floor: '#dd9450',
+    accent: '#0799a8', trim: '#8a5a2b',
     caption: 'Three repaired — five to go!' },
   { label: 'CLOCK TOWER NOON', total: 10, risk: 47, next: 180, status: 'LATE!',
-    sky: ['#cdeffd', '#a5dcf5'], wall: '#e8f2e4', floor: '#b07a4a',
-    accent: '#14666e', trim: '#6e4a22',
+    sky: ['#e2f9ff', '#8fe0ff'], wall: '#eaffd9', floor: '#c98a52',
+    accent: '#0b7d8c', trim: '#6e4a22',
     caption: 'Four mended — the gears are watching.' },
   { label: 'PORTAL STATION DUSK', total: 9, risk: 81, next: 260, status: 'LATE!',
-    sky: ['#ffd9c9', '#c9a7e8'], wall: '#f2ddcf', floor: '#9c6644',
-    accent: '#5b3a8e', trim: '#5e3a5e',
+    sky: ['#ffe7c4', '#d9a8ff'], wall: '#ffe7d2', floor: '#b57a4e',
+    accent: '#6a3fb5', trim: '#5e3a5e',
     caption: 'Five found — hold the faultline!' },
   { label: 'OBSERVATORY MENDED', total: 11, risk: 4, next: 90, status: 'HEALED!',
-    sky: ['#3a2a72', '#241243'], wall: '#4a3a7d', floor: '#6e4a3a',
-    accent: '#1fae8e', trim: '#c9a24a',
+    sky: ['#4a3790', '#2c1a5e'], wall: '#5d479e', floor: '#845c40',
+    accent: '#22c79a', trim: '#e0b34e',
     caption: 'Six repaired — seal the last one!' },
 ];
 // Portal stage and operator mood advance across the two panels: the
