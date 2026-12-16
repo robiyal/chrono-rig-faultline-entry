@@ -291,4 +291,19 @@ function operator(a, b, s, mood) {
   line(a, b - 118 * s, a - 3 * s, b - 108 * s); stroke('rgba(42,26,62,.55)', 2.2);
   ell(a - 27 * s, b - 108 * s, 8 * s, 5 * s); fill('rgba(255,120,120,.45)');
   ell(a + 27 * s, b - 108 * s, 8 * s, 5 * s); fill('rgba(255,120,120,.45)');
+  // Rim light from the portal catches the operator's portal-facing
+  // edge; its colour follows the healed or cracked portal stage.
+  const portalStage = variantShown(RENDER_RIGHT, 'portal')
+    ? RIGHT_STAGE[F] : LEFT_STAGE[F];
+  const rim = ['#7fe7ff', '#c9a7ff', '#ff9d9d', '#9dffc9'][portalStage];
+  const side = DIFFS.length && DIFFS[0][1] < a ? -1 : 1;
+  x.beginPath();
+  x.arc(a, b - 132 * s, 41 * s,
+        side > 0 ? -1.15 : Math.PI - 1.15,
+        side > 0 ? 1.15 : Math.PI + 1.15);
+  stroke(rim, 6 * s);
+  line(a + side * 45 * s, b - 92 * s, a + side * 45 * s, b + 4 * s);
+  stroke(rim, 6 * s);
+  ell(a + side * 30 * s, b + 14 * s, 62 * s, 10 * s);
+  fill(rim + '55');
 }
