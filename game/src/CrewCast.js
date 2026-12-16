@@ -3,23 +3,74 @@
 // contact shadow; the operator's pose changes per location while her
 // identity (bun, goggles, teal coat, brass rig) stays put.
 function cat(a, b, s, c, flip) {
+  // Standing cat on four readable legs with paws and toe lines,
+  // striped tail curled up, inner ears, whiskers and contact shadow.
   x.save(); x.translate(a, b); x.scale(flip ? -s : s, s);
-  ell(0, 0, 26, 15); fill(c); stroke(INK, 2.4);
-  circ(24, -12, 13); fill(c); stroke(INK, 2.4);
+  ell(0, 25, 34, 6); fill('rgba(42,26,62,.28)');
+  x.beginPath(); x.moveTo(-24, -2);
+  x.quadraticCurveTo(-46, -18, -38, -42); stroke(c, 9); stroke(INK, 1.6);
+  [-30, -24, -18].forEach((ty, i) => {
+    line(-40 + i * 3, ty - 8, -33 + i * 3, ty - 2);
+    stroke('rgba(42,26,62,.45)', 2.6);
+  });
+  [[-19, 1], [-8, 0], [12, 0], [21, 1]].forEach(L => {
+    const lx = L[0], lift = L[1] * 2;
+    x.beginPath(); x.moveTo(lx - 4.4, 6); x.lineTo(lx + 4.4, 6);
+    x.lineTo(lx + 3.6, 20 - lift); x.lineTo(lx - 3.6, 20 - lift);
+    x.closePath(); fill(c); stroke(INK, 2);
+    ell(lx + 2.5, 22 - lift, 7, 3.6); fill(c); stroke(INK, 2);
+    line(lx + 5, 20 - lift, lx + 5, 24 - lift);
+    line(lx + 8, 20 - lift, lx + 8, 23.4 - lift);
+    stroke('rgba(42,26,62,.55)', 1.4);
+  });
+  ell(0, 0, 27, 15.5); fill(c); stroke(INK, 2.4);
+  ell(4, 6, 17, 8); fill('rgba(255,255,255,.35)');
+  [-14, -4, 6].forEach(sx => {
+    x.beginPath(); x.arc(sx, -8, 7, Math.PI * 1.08, Math.PI * 1.62);
+    stroke('rgba(42,26,62,.4)', 2.6);
+  });
+  circ(25, -13, 13.5); fill(c); stroke(INK, 2.4);
   x.beginPath();
-  x.moveTo(15, -22); x.lineTo(18, -34); x.lineTo(25, -24);
-  x.moveTo(27, -24); x.lineTo(34, -33); x.lineTo(35, -20);
+  x.moveTo(15, -23); x.lineTo(17, -36); x.lineTo(25, -25);
+  x.moveTo(27, -25); x.lineTo(35, -35); x.lineTo(36, -21);
   fill(c); stroke(INK, 2.2);
-  circ(20, -13, 2.2); fill(INK); circ(29, -13, 2.2); fill(INK);
-  x.beginPath(); x.moveTo(-24, -4);
-  x.quadraticCurveTo(-42, -22, -34, -38); stroke(c, 7); stroke(INK, 1.6);
-  line(-14, 12, -14, 22); line(14, 12, 14, 22); stroke(INK, 4);
+  x.beginPath(); x.moveTo(18.4, -27); x.lineTo(19.4, -32); x.lineTo(23, -26);
+  x.moveTo(29.6, -27); x.lineTo(33, -31.6); x.lineTo(33.8, -24.4);
+  fill('#ffb3c9');
+  circ(20.5, -14, 2.4); fill(INK); circ(29.5, -14, 2.4); fill(INK);
+  circ(19.8, -14.8, .8); fill('#fff'); circ(28.8, -14.8, .8); fill('#fff');
+  x.beginPath(); x.moveTo(22.6, -8.6); x.lineTo(27.4, -8.6); x.lineTo(25, -5.8);
+  x.closePath(); fill('#e86a7a'); stroke(INK, 1.2);
+  x.beginPath(); x.arc(25, -5.4, 4.4, .1 * Math.PI, .9 * Math.PI);
+  stroke(INK, 1.7);
+  [[13, -8, 4, -10], [13, -5, 4, -4], [37, -8, 45, -10], [37, -5, 45, -4]]
+    .forEach(wl => { line(wl[0], wl[1], wl[2], wl[3]);
+      stroke('rgba(42,26,62,.6)', 1.4); });
   x.restore();
 }
 function owl(a, b, s, awake) {
-  ell(a, b + 18 * s, 20 * s, 6 * s); fill('rgba(42,26,62,.25)');
+  ell(a, b + 34 * s, 24 * s, 6 * s); fill('rgba(42,26,62,.28)');
   ell(a, b, 20 * s, 26 * s); fill(awake ? '#8a5a9e' : '#b08968'); stroke(INK, 2.6);
+  [-1, 1].forEach(side => {
+    x.beginPath();
+    x.moveTo(a + side * 13 * s, b - 14 * s);
+    x.quadraticCurveTo(a + side * 24 * s, b + 4 * s, a + side * 15 * s, b + 22 * s);
+    x.quadraticCurveTo(a + side * 9 * s, b + 4 * s, a + side * 13 * s, b - 14 * s);
+    fill(awake ? '#6e4484' : '#8f6f4e'); stroke(INK, 2);
+    for (let i = 0; i < 3; i++) {
+      x.beginPath();
+      x.arc(a + side * (15 - i * 1.5) * s, b + (2 + i * 7) * s, 5 * s,
+            Math.PI * .15, Math.PI * .85);
+      stroke('rgba(42,26,62,.5)', 1.7);
+    }
+  });
   ell(a, b + 8 * s, 13 * s, 16 * s); fill('#f2e2c4'); stroke(INK, 2);
+  for (let r2 = 0; r2 < 3; r2++) for (let i = 0; i < 3; i++) {
+    x.beginPath();
+    x.arc(a + (i - 1) * 8 * s, b + (2 + r2 * 8) * s, 4.4 * s,
+          Math.PI * .1, Math.PI * .9);
+    stroke('rgba(138,90,43,.6)', 1.6);
+  }
   x.beginPath();
   x.moveTo(a - 16 * s, b - 20 * s); x.lineTo(a - 10 * s, b - 34 * s);
   x.lineTo(a - 2 * s, b - 22 * s);
@@ -37,21 +88,61 @@ function owl(a, b, s, awake) {
   }
   x.beginPath(); x.moveTo(a - 4 * s, b - 2 * s); x.lineTo(a + 4 * s, b - 2 * s);
   x.lineTo(a, b + 4 * s); x.closePath(); fill('#f0a832'); stroke(INK, 1.8);
-  line(a - 8 * s, b + 24 * s, a - 8 * s, b + 30 * s);
-  line(a + 8 * s, b + 24 * s, a + 8 * s, b + 30 * s); stroke('#f0a832', 3.4 * s);
+  [-9, 9].forEach(dx => {
+    line(a + dx * s, b + 22 * s, a + dx * s, b + 30 * s);
+    stroke('#e8a13c', 4.4 * s);
+    [-6, 0, 6].forEach(toe => {
+      x.beginPath();
+      x.moveTo(a + dx * s, b + 30 * s);
+      x.quadraticCurveTo(a + (dx + toe) * s, b + 34 * s,
+                         a + (dx + toe * 1.5) * s, b + 32 * s);
+      stroke('#e8a13c', 3 * s);
+      circ(a + (dx + toe * 1.5) * s, b + 32 * s, 1.7 * s); fill(INK);
+    });
+  });
 }
 function pigeon(a, b, s, c, flip) {
+  // Pigeon with fanned tail feathers, layered wing, iridescent neck
+  // patch, cere and beak, and two red feet with spread toes.
   x.save(); x.translate(a, b); x.scale(flip ? -s : s, s);
-  ell(0, 14, 20, 5); fill('rgba(42,26,62,.25)');
+  ell(0, 25, 26, 5.5); fill('rgba(42,26,62,.28)');
+  for (let i = 0; i < 4; i++) {
+    x.save(); x.translate(-18, 2); x.rotate(-.32 + i * .2);
+    rr(-26, -3.4, 27, 6.8, 3); fill(c); stroke(INK, 1.8);
+    line(-24, 0, -3, 0); stroke('rgba(42,26,62,.45)', 1.4);
+    x.restore();
+  }
+  [[-7, 0], [8, 1]].forEach(L => {
+    const lx = L[0], lift = L[1] * 2;
+    line(lx, 11, lx, 21 - lift); stroke('#d94f63', 4);
+    [-7, 0, 7].forEach(toe => {
+      line(lx, 21 - lift, lx + toe, 24.5 - lift);
+      stroke('#d94f63', 2.8);
+    });
+  });
   ell(0, 0, 24, 15); fill(c); stroke(INK, 2.4);
-  x.beginPath(); x.moveTo(-20, -2); x.lineTo(-40, -14); x.lineTo(-36, 4);
-  x.lineTo(-20, 8); x.closePath(); fill(c); stroke(INK, 2.2);
+  ell(6, 6, 15, 8); fill('rgba(255,255,255,.32)');
+  x.beginPath(); x.moveTo(-16, -8);
+  x.quadraticCurveTo(4, -16, 16, -4);
+  x.quadraticCurveTo(2, 8, -14, 6);
+  x.quadraticCurveTo(-20, 0, -16, -8); x.closePath();
+  fill('rgba(42,26,62,.18)'); stroke(INK, 2);
+  for (let i = 0; i < 3; i++) {
+    x.beginPath(); x.moveTo(-12 + i * 3, -4 + i * 4);
+    x.quadraticCurveTo(2, -8 + i * 5, 13 - i * 2, -2 + i * 3);
+    stroke('rgba(42,26,62,.5)', 1.7);
+  }
   circ(22, -12, 11); fill(c); stroke(INK, 2.4);
-  x.beginPath(); x.moveTo(31, -13); x.lineTo(42, -9); x.lineTo(31, -6);
-  x.closePath(); fill('#f0a832'); stroke(INK, 1.8);
-  circ(24, -14, 2.4); fill(INK); circ(23, -15, .8); fill('#fff');
-  ell(2, 0, 15, 9); fill('rgba(255,255,255,.35)'); stroke(INK, 1.8);
-  line(-6, 13, -6, 22); line(8, 13, 8, 22); stroke('#e86a7a', 3.4);
+  x.beginPath(); x.arc(17, -6, 8, Math.PI * .1, Math.PI * .95);
+  stroke('#2fae8e', 5);
+  x.beginPath(); x.arc(17, -6, 8, Math.PI * .35, Math.PI * .8);
+  stroke('#9b7ede', 3);
+  ell(30, -13, 4.6, 3.4); fill('#f2e2c4'); stroke(INK, 1.4);
+  x.beginPath(); x.moveTo(32, -14); x.lineTo(44, -10); x.lineTo(32, -6.4);
+  x.closePath(); fill('#8a7a8e'); stroke(INK, 1.8);
+  line(33, -10.4, 42, -10); stroke(INK, 1.4);
+  circ(24, -15, 3.6); fill('#ff8c42'); stroke(INK, 1.4);
+  circ(24, -15, 1.9); fill(INK); circ(23.2, -15.8, .7); fill('#fff');
   x.restore();
 }
 function worker(a, b, s, shirt, skin, hat, tool) {
@@ -108,8 +199,13 @@ function worker(a, b, s, shirt, skin, hat, tool) {
   }
   if (tool === 'gear') gear(a + 38 * s, b - 34 * s, 13 * s, '#e0a83c', 8, .4);
   if (tool === 'wrench') {
-    line(a + 29 * s, b - 30 * s, a + 44 * s, b - 46 * s); stroke('#7d8aa0', 6 * s);
-    circ(a + 46 * s, b - 48 * s, 7 * s); stroke('#7d8aa0', 5 * s);
+    line(a + 29 * s, b - 30 * s, a + 43 * s, b - 45 * s); stroke('#7d8aa0', 6.5 * s);
+    line(a + 30 * s, b - 32 * s, a + 42 * s, b - 45 * s);
+    stroke('rgba(255,255,255,.65)', 2 * s);
+    x.beginPath(); x.arc(a + 47 * s, b - 49 * s, 7.5 * s, .7, 5.5);
+    stroke('#7d8aa0', 5.5 * s);
+    x.beginPath(); x.arc(a + 47 * s, b - 49 * s, 7.5 * s, .7, 5.5);
+    stroke(INK, 1.4 * s);
   }
   if (tool === 'jar') jar(a + 24 * s, b - 52 * s, 17 * s, 24 * s, '#3fb6c9');
   if (tool === 'broom') {
