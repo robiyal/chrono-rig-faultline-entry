@@ -15,6 +15,21 @@ function scenePanel(ox, oy, right) {
   g.addColorStop(1, S.floor);
   x.fillStyle = g; x.fillRect(0, 0, PANEL.w, PANEL.h);
   backWall();
+  // Time-of-day light wash, identical on both panels so it can never
+  // read as a difference: warm dawn sun from the upper left in the
+  // day levels, cool violet night air in the observatory where the
+  // portal glow does the eye-catching instead.
+  const wash = x.createRadialGradient(90, 40, 30, 90, 40, 620);
+  wash.addColorStop(0, F === 3 ? 'rgba(150,130,255,.20)'
+    : 'rgba(255,196,92,.34)');
+  wash.addColorStop(.55, F === 3 ? 'rgba(110,90,220,.08)'
+    : 'rgba(255,170,80,.13)');
+  wash.addColorStop(1, 'rgba(255,170,80,0)');
+  x.fillStyle = wash; x.fillRect(0, 0, PANEL.w, PANEL.h);
+  const floorSheen = x.createLinearGradient(0, 402, 0, PANEL.h);
+  floorSheen.addColorStop(0, 'rgba(255,220,150,.20)');
+  floorSheen.addColorStop(1, 'rgba(120,60,20,.10)');
+  x.fillStyle = floorSheen; x.fillRect(0, 402, PANEL.w, PANEL.h - 402);
   SCENES[F](right);
   x.restore();
   rr(ox, oy, PANEL.w, PANEL.h, 18); stroke(INK, 3.6);
@@ -112,7 +127,7 @@ function riskFrame(ox, oy) {
 }
 function render() {
   const g = x.createLinearGradient(0, 0, 0, 720);
-  g.addColorStop(0, '#fff6e0'); g.addColorStop(1, '#ffe3c2');
+  g.addColorStop(0, '#fffaf0'); g.addColorStop(1, '#ffd9a3');
   x.fillStyle = g; x.fillRect(0, 0, 1280, 720);
   txt('CHRONO-RIG', 24, 40, 37, '#5b3a8e');
   txt('FAULTLINE', 24, 72, 24, '#c96f2e');
@@ -151,12 +166,15 @@ function render() {
     : engine.foundCount === [3, 4, 5, 6][F] ? S.caption
     : `${engine.foundCount} repaired — ${engine.left} to go!`;
   txt(caption, 24, 654, 25, '#5b3a8e');
-  if (NOW < engine.stabilizedUntil) {
-    pill(742, 626, 252, 40, '#1fae6e');
-    txt('TIME STABILIZED +150', 868, 647, 21, '#fff', 'center', 900);
-  } else if (engine.left === 1 && !engine.banner) {
-    pill(742, 626, 252, 40, '#c0392b');
-    txt('LAST ONE: HOLD TO SEAL', 868, 647, 21, '#fff', 'center', 900);
+  // Status pill owns the row directly under the panels, right-aligned
+  // over the button cluster with a clear gap above RESTART — it never
+  // touches or merges with a button at any thumbnail size.
+  if (NOW < engine.stabilizedUntil || (engine.left === 1 && !engine.banner)) {
+    const hot = NOW < engine.stabilizedUntil;
+    pill(1004, 618, 266, 36, hot ? '#0d9c5f' : '#c0392b');
+    rr(1008, 622, 258, 28, 14); stroke('rgba(255,255,255,.85)', 2);
+    txt(hot ? 'TIME STABILIZED +150' : 'LAST ONE: HOLD TO SEAL',
+        1137, 637, 20, '#fff', 'center', 900);
   }
   txt(`NEXT +${S.next}`, 24, 688, 25, '#0e9c86');
   txt(`RISK ${engine.liveRisk}%`, 196, 688, 25,
