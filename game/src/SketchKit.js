@@ -9,7 +9,24 @@ const INK = '#2a1a3e';
 let F = 0;                 // current level index
 let S = LEVELS[0];         // current level spec
 let DIFFS = [];            // active difference targets for the level
+let FOUND_KEYS = [];       // healed targets: right panel re-syncs to left
+let NOW = 0;               // frame clock for living temporal differences
+let RENDER_RIGHT = false;  // which panel is being drawn right now
 const has = k => DIFFS.some(d => d[0] === k);
+const healed = k => FOUND_KEYS.includes(k);
+// Broken time runs backwards on the right until its target is healed:
+// clock hands counter-rotate, faulty lamps stutter, sparks orbit.
+const timeDirection = () =>
+  RENDER_RIGHT && !healed('clock') ? -1 : 1;
+const lampStutters = () =>
+  RENDER_RIGHT && has('lamp') && !healed('lamp') &&
+  (NOW % 3000) > 2550;
+// Healthy variant rule: levels 1-3 heal back to the left picture;
+// in the mended observatory the right picture is already the healed
+// future, so found portal/moon/mood stay healed — only still-broken
+// lamp and jar repair back to their left state.
+const variantShown = (right, k) => right && has(k) &&
+  (!healed(k) || (F === 3 && k !== 'lamp' && k !== 'jar'));
 
 function rr(a, b, w, h, r) { x.beginPath(); x.roundRect(a, b, w, h, r); }
 function circ(a, b, r) { x.beginPath(); x.arc(a, b, r, 0, 7); }
@@ -147,8 +164,9 @@ function clockFace(a, b, r, hr, mn) {
   txt('3', a + r - 16, b + 1, Math.max(11, r * .34), INK, 'center', 900);
   txt('6', a, b + r - 18, Math.max(11, r * .34), INK, 'center', 900);
   txt('9', a - r + 16, b + 1, Math.max(11, r * .34), INK, 'center', 900);
-  const ha = (hr % 12) / 12 * Math.PI * 2 - Math.PI / 2;
-  const ma = mn / 60 * Math.PI * 2 - Math.PI / 2;
+  const spin = timeDirection() * (NOW % 12000) / 12000 * Math.PI * 2;
+  const ha = (hr % 12) / 12 * Math.PI * 2 - Math.PI / 2 + spin / 12;
+  const ma = mn / 60 * Math.PI * 2 - Math.PI / 2 + spin;
   line(a - Math.cos(ha) * r * .18, b - Math.sin(ha) * r * .18,
        a + Math.cos(ha) * r * .52, b + Math.sin(ha) * r * .52); stroke(INK, 5);
   line(a - Math.cos(ma) * r * .22, b - Math.sin(ma) * r * .22,
