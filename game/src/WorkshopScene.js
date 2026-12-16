@@ -2,7 +2,7 @@
 // later: portal cracked, operator worried, gear rose, jar gone, flag
 // flipped, clock jumped, cat white, window cloud become a star.
 function workshopScene(right) {
-  const v = k => right && has(k);
+  const v = k => variantShown(right, k);
   x.fillStyle = S.floor; x.fillRect(0, 400, 600, 120);
   x.strokeStyle = 'rgba(42,26,62,.3)';
   for (let i = 0; i < 7; i++) { line(0, 414 + i * 16, 600, 414 + i * 16); x.stroke(); }
@@ -59,8 +59,8 @@ function workshopScene(right) {
   clockFace(250, 215, 34, v('clock') ? 11 : 7, v('clock') ? 55 : 5);
   crate(492, 414, 72, 58, v('crate'));
   crate(516, 364, 58, 52, v('crate'));
-  portal(452, 215, 92, right ? RIGHT_STAGE[F] : LEFT_STAGE[F]);
-  operator(150, 448, 1.02, right ? RIGHT_MOOD[F] : LEFT_MOOD[F]);
+  portal(452, 215, 92, v('portal') ? RIGHT_STAGE[F] : LEFT_STAGE[F]);
+  operator(150, 448, 1.02, v('mood') ? RIGHT_MOOD[F] : LEFT_MOOD[F]);
   worker(292, 474, .95, '#ff8c42', '#8a5a3b', v('hat') ? null : '#3157c9', 'gear');
   worker(404, 488, .84, '#3fb6c9', '#f2b98a', '#ff6b9d', 'wrench');
   cat(v('animal') ? 356 : 330, 496, .92, v('animal') ? '#ffffff' : '#f59e42', v('animal'));
