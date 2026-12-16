@@ -1,0 +1,165 @@
+// GameLoop — rendering and input. HUD status lives in pills above the
+// panels, never inside the artwork; numbered badges 1..FOUND make the
+// found count provable at a glance. RISK is visible on the right panel
+// frame, and the loupe is a real 1.5x magnification of the right scene.
+const SCENES = [workshopScene, towerScene, stationScene, observatoryScene];
+const LOUPE_HOME = [[522, 448], [538, 452], [112, 448], [540, 448]];
+
+function scenePanel(ox, oy, right) {
+  x.save(); rr(ox, oy, PANEL.w, PANEL.h, 18); x.clip(); x.translate(ox, oy);
+  const g = x.createLinearGradient(0, 0, 0, PANEL.h);
+  g.addColorStop(0, S.sky[0]); g.addColorStop(.62, S.wall);
+  g.addColorStop(1, S.floor);
+  x.fillStyle = g; x.fillRect(0, 0, PANEL.w, PANEL.h);
+  backWall();
+  SCENES[F](right);
+  x.restore();
+  rr(ox, oy, PANEL.w, PANEL.h, 18); stroke(INK, 3.6);
+}
+function foundRings(ox, oy) {
+  engine.found.forEach((key, i) => {
+    const d = DIFFS.find(t => t[0] === key);
+    circ(ox + d[1], oy + d[2], d[3]); stroke('rgba(255,255,255,.92)', 10);
+    circ(ox + d[1], oy + d[2], d[3]); stroke('#0d8a52', 6);
+    const bx = ox + d[1] + d[3] * .72, by = oy + d[2] - d[3] * .72;
+    circ(bx, by, 16); fill('#0d8a52'); stroke('#fff', 3.4);
+    txt(String(i + 1), bx, by + 1, 20, '#fff', 'center', 900);
+  });
+  if (engine.hintKey) {
+    const d = DIFFS.find(t => t[0] === engine.hintKey);
+    const pulse = 1 + .12 * Math.sin(performance.now() / 140);
+    circ(ox + d[1], oy + d[2], d[3] * pulse); stroke('#ffd93d', 7);
+    circ(ox + d[1], oy + d[2], d[3] * pulse); stroke(INK, 2);
+  }
+}
+function loupe(ox, oy) {
+  if (!engine.zoomOn) return;
+  const home = LOUPE_HOME[F];
+  let lx = home[0], ly = home[1];
+  const mx = engine.mouse.x - ox, my = engine.mouse.y - oy;
+  if (mx > 60 && mx < PANEL.w - 60 && my > 60 && my < PANEL.h - 60) {
+    lx = mx; ly = my;
+  }
+  const a = ox + lx, b = oy + ly;
+  const off = document.createElement('canvas');
+  off.width = PANEL.w; off.height = PANEL.h;
+  x = off.getContext('2d'); scenePanel(0, 0, true); x = mainCtx;
+  x.save(); circ(a, b, 54); x.clip();
+  x.drawImage(off, lx - 36, ly - 36, 72, 72, a - 54, b - 54, 108, 108);
+  x.fillStyle = 'rgba(255,255,255,.14)';
+  x.beginPath(); x.ellipse(a - 20, b - 26, 34, 18, -.6, 0, 7); x.fill();
+  line(a - 18, b, a + 18, b); line(a, b - 18, a, b + 18);
+  stroke('rgba(192,57,43,.85)', 2);
+  circ(a, b, 3); fill('#c0392b');
+  x.restore();
+  circ(a, b, 54); stroke('#8a5a2b', 8); stroke(INK, 2.4);
+  line(a + 38, b + 38, a + 70, b + 70); stroke('#8a5a2b', 13);
+  line(a + 38, b + 38, a + 70, b + 70); stroke(INK, 2);
+  pill(a - 30, b + 44, 60, 26, '#3157c9');
+  txt('1.5×', a, b + 58, 17, '#fff', 'center', 900);
+}
+function riskFrame(ox, oy) {
+  x.save(); rr(ox, oy, PANEL.w, PANEL.h, 18); x.clip();
+  if (S.risk >= 70) {
+    const g = x.createRadialGradient(ox + 300, oy + 260, 190, ox + 300, oy + 260, 430);
+    g.addColorStop(0, 'rgba(255,60,40,0)'); g.addColorStop(1, 'rgba(214,40,30,.42)');
+    x.fillStyle = g; x.fillRect(ox, oy, PANEL.w, PANEL.h);
+    crackPath(ox + 596, oy + 8, 120, 2.5, rng(4242), 0, 3.4);
+    crackPath(ox + 6, oy + 512, 110, -.7, rng(5151), 0, 3.4);
+    crackPath(ox + 596, oy + 512, 96, 3.6, rng(6262), 0, 3);
+  } else if (S.risk >= 35) {
+    const g = x.createRadialGradient(ox + 300, oy + 260, 230, ox + 300, oy + 260, 440);
+    g.addColorStop(0, 'rgba(255,140,40,0)'); g.addColorStop(1, 'rgba(240,120,40,.26)');
+    x.fillStyle = g; x.fillRect(ox, oy, PANEL.w, PANEL.h);
+    crackPath(ox + 596, oy + 10, 74, 2.5, rng(4242), 0, 2.6);
+  } else if (S.risk <= 10) {
+    const g = x.createRadialGradient(ox + 300, oy + 260, 200, ox + 300, oy + 260, 440);
+    g.addColorStop(0, 'rgba(120,255,190,0)'); g.addColorStop(1, 'rgba(80,230,170,.30)');
+    x.fillStyle = g; x.fillRect(ox, oy, PANEL.w, PANEL.h);
+  }
+  x.restore();
+  rr(ox, oy, PANEL.w, PANEL.h, 18);
+  stroke(S.risk >= 70 ? '#d62828' : S.risk >= 35 ? '#f07828'
+    : S.risk <= 10 ? '#2ee6a8' : 'rgba(42,26,62,.35)',
+    S.risk >= 35 || S.risk <= 10 ? 7 : 3.6);
+}
+function render() {
+  const g = x.createLinearGradient(0, 0, 0, 720);
+  g.addColorStop(0, '#fff6e0'); g.addColorStop(1, '#ffe3c2');
+  x.fillStyle = g; x.fillRect(0, 0, 1280, 720);
+  txt('CHRONO-RIG', 24, 40, 37, '#5b3a8e');
+  txt('FAULTLINE', 24, 72, 24, '#c96f2e');
+  pill(272, 14, 322, 62, '#ffffff');
+  txt(S.label, 433, 46, S.label.length > 16 ? 23 : 29, '#c0392b', 'center', 900);
+  pill(602, 20, 138, 50, S.risk >= 70 ? '#c0392b' : S.risk <= 10 ? '#1fae6e' : '#3157c9');
+  txt(S.status, 671, 46, S.status.length > 7 ? 19 : 23, '#fff', 'center', 900);
+  for (let i = 0; i < 3; i++) {
+    heart(762 + i * 30, 44, 14, i < engine.hearts ? '#ff4d6d' : '#cbbfd6');
+  }
+  pill(852, 14, 196, 62, '#0e9c86');
+  txt(`FOUND ${engine.foundCount}/${S.total}`, 950, 46, 30, '#fff', 'center', 900);
+  pill(1062, 14, 194, 62, '#ff7fa5');
+  txt(`LEFT ${engine.left}`, 1159, 46, 30, '#fff', 'center', 900);
+  scenePanel(PANEL.leftX, PANEL.y, false);
+  scenePanel(PANEL.rightX, PANEL.y, true);
+  riskFrame(PANEL.rightX, PANEL.y);
+  loupe(PANEL.rightX, PANEL.y);
+  foundRings(PANEL.rightX, PANEL.y);
+  circ(640, 352, 25); fill('#fff'); stroke(INK, 3);
+  txt('?', 640, 354, 30, '#c96f2e', 'center', 900);
+  if (engine.missMark) {
+    const m = engine.missMark;
+    line(m.x - 16, m.y - 16, m.x + 16, m.y + 16);
+    line(m.x + 16, m.y - 16, m.x - 16, m.y + 16);
+    stroke('#c0392b', 7);
+  }
+  txt(S.caption, 24, 648, 25, '#5b3a8e');
+  txt(`NEXT +${S.next}`, 24, 688, 25, '#0e9c86');
+  txt(`RISK ${S.risk}%`, 196, 688, 25, S.risk > 60 ? '#c0392b' : '#c96f2e');
+  txt(`SCORE ${engine.score}`, 330, 688, 25, '#5b3a8e');
+  for (let i = 0; i < S.total; i++) {
+    circ(520 + i * 30, 686, 10);
+    fill(i < engine.foundCount ? '#1fae6e' : '#fff'); stroke(INK, 2.2);
+  }
+  for (const b of BUTTONS) {
+    pill(b.x, b.y, b.w, b.h, b.c);
+    const label = b.id === 'zoom' ? (engine.zoomOn ? 'ZOOM ON' : 'ZOOM')
+      : b.id === 'sound' ? (engine.soundOn ? 'SOUND' : 'MUTE') : b.label;
+    txt(label, b.x + b.w / 2, b.y + b.h / 2 + 1, 17, '#2a1a3e', 'center', 900);
+  }
+  if (engine.banner) {
+    pill(390, 318, 500, 84, 'rgba(42,26,62,.92)');
+    txt(engine.banner.text, 640, 362, 34, '#ffeeb0', 'center', 900);
+  }
+}
+function frame(now) {
+  engine.tick(now);
+  render();
+  requestAnimationFrame(frame);
+}
+function toGameCoords(ev) {
+  const rect = canvas.getBoundingClientRect();
+  return {
+    x: (ev.clientX - rect.left) / rect.width * 1280,
+    y: (ev.clientY - rect.top) / rect.height * 720,
+  };
+}
+canvas.addEventListener('pointerdown', ev => {
+  const p = toGameCoords(ev);
+  engine.mouse = p;
+  engine.spot(p.x, p.y);
+});
+canvas.addEventListener('pointermove', ev => { engine.mouse = toGameCoords(ev); });
+engine.startLevel(0, false);
+window.__chrono = {
+  engine,
+  audit: () => ({
+    level: engine.level, found: engine.foundCount, total: S.total,
+    rings: engine.foundCount, dots: engine.foundCount, left: engine.left,
+    hearts: engine.hearts, score: engine.score, risk: S.risk,
+    next: S.next, status: S.status, diffKeys: DIFFS.map(d => d[0]),
+    targets: DIFFS.map(d => ({ key: d[0], x: d[1], y: d[2], r: d[3],
+      found: engine.found.includes(d[0]) })),
+  }),
+};
+requestAnimationFrame(frame);
